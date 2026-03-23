@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clearsight Technology Partners — Security-First Managed IT</title>
+<meta name="description" content="Security-First Managed IT for law firms and medical practices. $250/seat/month. 24/7 MDR, identity protection, immutable backup. NYC metro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #0C0C0B;
+    --surface: #131312;
+    --surface2:#1A1A18;
+    --border:  rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text:    #E8E6DF;
+    --muted:   #6B6966;
+    --muted2:  #9A9793;
+    --accent:  #C8F075;
+    --accent-d:#3A7A10;
+    --serif:   'Instrument Serif', Georgia, serif;
+    --mono:    'DM Mono', monospace;
+    --sans:    'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 0.5px solid var(--border);
+    background: rgba(12,12,11,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-mark {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+  }
+
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 8px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--text);
+    max-width: 820px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted2);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.35s;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted2);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--border2);
+    padding-bottom: 2px;
+    transition: color 0.15s;
+  }
+  .btn-ghost:hover { color: var(--text); }
+
+  .hero-price {
+    position: absolute;
+    right: 2.5rem;
+    bottom: 5rem;
+    text-align: right;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.65s;
+  }
+
+  .price-number {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .price-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── PROBLEM ── */
+  .problem {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .problem-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .problem-heading {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .problem-heading em { font-style: italic; color: var(--muted2); }
+
+  .stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-item {
+    padding: 1.25rem 1.5rem;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .stat-item:hover { border-color: var(--border2); }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-desc {
+    font-size: 13.5px;
+    color: var(--muted2);
+    line-height: 1.5;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .services-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .services-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--surface);
+    padding: 2rem 1.75rem;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--surface2); }
+
+  .service-icon {
+    width: 36px; height: 36px;
+    margin-bottom: 1.25rem;
+    opacity: 0.7;
+  }
+
+  .service-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted2);
+    line-height: 1.6;
+  }
+
+  .service-tool {
+    margin-top: 1.25rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── WHO ── */
+  .who {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .who-card {
+    padding: 2.5rem 2rem;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .who-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  .who-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .who-name {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .who-desc {
+    font-size: 14px;
+    color: var(--muted2);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .who-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: rgba(200,240,117,0.08);
+    color: var(--accent);
+    border: 0.5px solid rgba(200,240,117,0.2);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    border: 0.5px solid var(--border2);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 640px;
+    margin: 3rem auto 0;
+  }
+
+  .pricing-header {
+    padding: 2.5rem 2.5rem 2rem;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .pricing-amount {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .pricing-per {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+
+  .pricing-body {
+    padding: 2rem 2.5rem;
+    background: var(--surface2);
+  }
+
+  .pricing-includes {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .pricing-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 14px;
+    color: var(--muted2);
+  }
+  .pricing-feature:last-child { border-bottom: none; }
+
+  .check {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+
+  .pricing-footer {
+    padding: 2rem 2.5rem;
+    background: var(--surface);
+    border-top: 0.5px solid var(--border);
+  }
+
+  .pricing-min {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 7rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta-headline {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .cta-headline em { font-style: italic; color: var(--accent); }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--muted2);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.15s;
+  }
+  .footer-link:hover { color: var(--text); }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 4rem; }
+    .hero-price { display: none; }
+    .problem { padding: 4rem 1.25rem; }
+    .problem-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services { padding: 4rem 1.25rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .who { padding: 4rem 1.25rem; }
+    .who-grid { grid-template-columns: 1fr; }
+    .pricing { padding: 4rem 1.25rem; }
+    .cta-section { padding: 5rem 1.25rem; }
+    footer { padding: 1.5rem 1.25rem; flex-direction: column; align-items: flex-start; }
+    .footer-links { flex-wrap: wrap; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg class="nav-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="16" stroke="#E8E6DF" stroke-width="1.2"/>
+      <line x1="20" y1="4" x2="20" y2="10" stroke="#E8E6DF" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="20" y1="30" x2="20" y2="36" stroke="#E8E6DF" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="4" y1="20" x2="10" y2="20" stroke="#E8E6DF" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="30" y1="20" x2="36" y2="20" stroke="#E8E6DF" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="2.5" fill="#C8F075"/>
+    </svg>
+    <span class="nav-name">Clearsight</span>
+  </a>
+  <a class="nav-cta" href="#scan">Get Free Security Scan</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Security-First Managed IT · Law &amp; Medical · NYC Metro</p>
+  <h1 class="hero-headline">
+    Your firm holds secrets.<br>
+    We make sure they <em>stay that way.</em>
+  </h1>
+  <p class="hero-sub">
+    Clearsight delivers enterprise-grade cybersecurity and managed IT to law firms and medical practices — with a single transparent price and no surprises.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#scan">Get Your Free Security Scan</a>
+    <a class="btn-ghost" href="#services">See what's included →</a>
+  </div>
+  <div class="hero-price">
+    <div class="price-number">$250</div>
+    <div class="price-label">per seat / per month</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="problem-grid">
+    <div class="reveal">
+      <p class="problem-label">The threat is real</p>
+      <h2 class="problem-heading">
+        Small firms are the<br>
+        <em>most targeted.</em><br>
+        And the least protected.
+      </h2>
+      <p style="font-size:15px; color:var(--muted2); line-height:1.7; margin-top:1.5rem;">
+        Law firms hold confidential client data, wire transfer authority, and privileged communications. Medical practices hold PHI with strict HIPAA requirements. Both are high-value targets — and most are running IT infrastructure that was never designed to withstand a modern attack.
+      </p>
+    </div>
+    <div class="stat-list reveal">
+      <div class="stat-item">
+        <div class="stat-number">40%</div>
+        <div class="stat-desc">of law firms have experienced a security breach — most without a dedicated IT team to detect or respond to it.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">$5.08M</div>
+        <div class="stat-desc">average cost of a data breach for law firms in 2024 — a 10% increase year over year.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">37%</div>
+        <div class="stat-desc">of legal clients are willing to pay more to firms that can demonstrate strong cybersecurity practices.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <h2 class="services-title">Everything included.<br>Nothing missing.</h2>
+    <span class="services-note">Every client. Every seat. No tiers.</span>
+  </div>
+  <div class="services-grid reveal">
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="14" stroke="#C8F075" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="4" fill="#C8F075" opacity="0.3"/>
+        <circle cx="18" cy="18" r="1.5" fill="#C8F075"/>
+        <line x1="18" y1="4" x2="18" y2="8" stroke="#C8F075" stroke-width="1" stroke-linecap="round"/>
+        <line x1="18" y1="28" x2="18" y2="32" stroke="#C8F075" stroke-width="1" stroke-linecap="round"/>
+        <line x1="4" y1="18" x2="8" y2="18" stroke="#C8F075" stroke-width="1" stroke-linecap="round"/>
+        <line x1="28" y1="18" x2="32" y2="18" stroke="#C8F075" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <div class="service-name">24/7 MDR</div>
+      <div class="service-desc">Continuous threat detection and response. Human SOC analysts monitoring your environment around the clock — not just software alerts.</div>
+      <div class="service-tool">Powered by Huntress + SOC 365</div>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+        <rect x="6" y="8" width="24" height="20" rx="3" stroke="#C8F075" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="4" stroke="#C8F075" stroke-width="1"/>
+        <line x1="6" y1="13" x2="30" y2="13" stroke="#C8F075" stroke-width="0.8" opacity="0.4"/>
+      </svg>
+      <div class="service-name">Identity-First IAM</div>
+      <div class="service-desc">MFA enforcement, Conditional Access policies, legacy authentication blocking, and continuous identity risk monitoring across your entire tenant.</div>
+      <div class="service-tool">Microsoft 365 Business Premium + Entra ID</div>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+        <path d="M6 10 L18 6 L30 10 L30 22 C30 27 18 31 18 31 C18 31 6 27 6 22 Z" stroke="#C8F075" stroke-width="1.2" fill="none"/>
+        <path d="M13 18 L16.5 21.5 L23 15" stroke="#C8F075" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="service-name">Email Defense</div>
+      <div class="service-desc">API-based email security that catches BEC, executive impersonation, vendor fraud, and wire transfer scams — the attacks that bypass Microsoft Defender.</div>
+      <div class="service-tool">Sublime Security</div>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+        <rect x="8" y="6" width="20" height="24" rx="2" stroke="#C8F075" stroke-width="1.2"/>
+        <line x1="12" y1="12" x2="24" y2="12" stroke="#C8F075" stroke-width="0.8" opacity="0.5"/>
+        <line x1="12" y1="16" x2="24" y2="16" stroke="#C8F075" stroke-width="0.8" opacity="0.5"/>
+        <line x1="12" y1="20" x2="20" y2="20" stroke="#C8F075" stroke-width="0.8" opacity="0.5"/>
+        <circle cx="26" cy="26" r="5" fill="#0C0C0B" stroke="#C8F075" stroke-width="1"/>
+        <path d="M24 26 L25.5 27.5 L28 24.5" stroke="#C8F075" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="service-name">Immutable Backup</div>
+      <div class="service-desc">Daily encrypted backups of every endpoint and your entire Microsoft 365 environment. Immutability enabled — ransomware cannot touch your backups.</div>
+      <div class="service-tool">Acronis Cyber Protect Cloud</div>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+        <rect x="5" y="14" width="26" height="14" rx="2" stroke="#C8F075" stroke-width="1.2"/>
+        <rect x="10" y="8" width="16" height="8" rx="2" stroke="#C8F075" stroke-width="1" opacity="0.5"/>
+        <line x1="13" y1="21" x2="23" y2="21" stroke="#C8F075" stroke-width="0.8" opacity="0.5"/>
+        <circle cx="18" cy="24" r="1" fill="#C8F075" opacity="0.6"/>
+      </svg>
+      <div class="service-name">Remote Monitoring</div>
+      <div class="service-desc">Every device monitored, patched, and managed remotely. Helpdesk support included. Issues resolved before your team notices them.</div>
+      <div class="service-tool">Atera RMM</div>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="12" stroke="#C8F075" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <circle cx="18" cy="18" r="6" stroke="#C8F075" stroke-width="1" opacity="0.5"/>
+        <circle cx="18" cy="18" r="2" fill="#C8F075" opacity="0.8"/>
+      </svg>
+      <div class="service-name">Vulnerability Mgmt</div>
+      <div class="service-desc">Continuous external and internal vulnerability scanning. Findings prioritized by risk. Critical CVEs remediated within 48 hours of discovery.</div>
+      <div class="service-tool">External + internal scanning</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- WHO -->
+<section class="who">
+  <div class="reveal">
+    <p class="problem-label">Who we work with</p>
+    <h2 class="services-title">Built for two verticals.<br>Focused on both.</h2>
+  </div>
+  <div class="who-grid">
+    <div class="who-card reveal">
+      <div class="who-type">Legal</div>
+      <div class="who-name">Law Firms</div>
+      <div class="who-desc">10–50 attorneys. Client confidentiality is your entire business. Wire fraud, BEC, and ransomware target law firms specifically because of the high-value data and wire transfer authority your staff holds.</div>
+      <div class="who-tags">
+        <span class="tag">ABA Rule 1.6 compliance</span>
+        <span class="tag">Wire fraud protection</span>
+        <span class="tag">Client data security</span>
+        <span class="tag">Bar association requirements</span>
+      </div>
+    </div>
+    <div class="who-card reveal">
+      <div class="who-type">Healthcare</div>
+      <div class="who-name">Medical Practices</div>
+      <div class="who-desc">Multi-provider outpatient practices. HIPAA compliance is mandatory — not optional. We sign your BAA at onboarding and deliver the technical safeguards the Security Rule requires.</div>
+      <div class="who-tags">
+        <span class="tag">HIPAA Security Rule</span>
+        <span class="tag">BAA included</span>
+        <span class="tag">PHI protection</span>
+        <span class="tag">Cyber insurance ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="reveal" style="text-align:center;">
+    <p class="problem-label" style="justify-content:center; display:flex;">Transparent pricing</p>
+    <h2 class="services-title">One price. No surprises.</h2>
+    <p style="font-size:15px; color:var(--muted2); margin-top:0.75rem;">No tiers. No add-ons. No negotiation. The price is the price.</p>
+  </div>
+  <div class="pricing-card reveal">
+    <div class="pricing-header">
+      <div class="pricing-amount">$250</div>
+      <div class="pricing-per">Per seat / per month · 10-seat minimum</div>
+    </div>
+    <div class="pricing-body">
+      <div class="pricing-includes">Everything included</div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        24/7 Managed Detection &amp; Response (MDR)
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Microsoft 365 Business Premium (Entra ID, Defender, Exchange)
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Advanced email security — BEC &amp; impersonation detection
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Immutable cloud backup — endpoints + all M365 data
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Remote monitoring, patch management &amp; helpdesk
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Continuous vulnerability scanning
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Quarterly security report for leadership
+      </div>
+      <div class="pricing-feature">
+        <svg class="check" viewBox="0 0 16 16" fill="none"><polyline points="2,8 6,12 14,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        BAA included for all medical clients
+      </div>
+    </div>
+    <div class="pricing-footer">
+      <p class="pricing-min">Minimum 10 seats · $2,500/month · Annual agreement</p>
+      <a class="btn-primary" href="#scan" style="width:100%; text-align:center; display:block;">Get Your Free Security Scan</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CTA -->
+<section class="cta-section" id="scan">
+  <h2 class="cta-headline reveal">
+    We already know what<br>
+    <em>attackers see</em> when they<br>
+    look at your firm.
+  </h2>
+  <p class="cta-sub reveal">
+    We'll scan your external attack surface for free and show you exactly what's exposed. No pitch. No obligation. Just data.
+  </p>
+  <div class="reveal">
+    <a class="btn-primary" href="https://calendly.com/jay-cstechpartners/20-minute-meeting" style="font-size:13px; padding:16px 36px;">
+      Book a Free 20-Min Security Review
+    </a>
+    <p style="margin-top:1rem; font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.06em;">
+      We scan your domain before the call. You see the findings live.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Clearsight Technology Partners</div>
+  <div class="footer-links">
+    <a class="footer-link" href="mailto:hello@cstechpartners.com">hello@cstechpartners.com</a>
+    <a class="footer-link" href="#services">Services</a>
+    <a class="footer-link" href="#pricing">Pricing</a>
+    <a class="footer-link" href="#scan">Get a scan</a>
+  </div>
+  <div class="footer-copy">© 2026 Clearsight Technology Partners LLC · cstechpartners.com</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
